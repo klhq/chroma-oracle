@@ -5,7 +5,6 @@
 [![Tests](https://github.com/klhq/chroma-oracle/actions/workflows/tests.yml/badge.svg)](https://github.com/klhq/chroma-oracle/actions/workflows/tests.yml)
 [![Docker Publish](https://github.com/klhq/chroma-oracle/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/klhq/chroma-oracle/actions/workflows/docker-publish.yml)
 [![ruff/mypy](https://img.shields.io/github/actions/workflow/status/klhq/chroma-oracle/tests.yml?label=ruff%2Fmypy%20checks)](https://github.com/klhq/chroma-oracle/actions/workflows/tests.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 **🌐 Play the web version now at [chromaoracle.com](https://chromaoracle.com?utm_source=github&utm_medium=referral&utm_campaign==python_repo_readme)!**
 
@@ -125,6 +124,8 @@ Add new runtime dependencies via `uv add <package>` and dev dependencies via `uv
 
 Bug reports and pull requests are welcome. Follow the existing style: double-quoted strings, 88-column Ruff rules, and strict MyPy annotations.
 
-## License
+## Credits
 
-MIT. See `LICENSE`.
+ChromaOracle started as a fork of [colour-puzzle-solver](https://github.com/discorev/colour-puzzle-solver) by Ollie. Lance Hsu added the Mystery Strategy and the later changes.
+
+The original project was published without a license, and this repository is not released under an open-source license either.
