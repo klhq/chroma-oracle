@@ -1,4 +1,6 @@
-# ChromaOracle 🔮
+<img src="assets/logo.png" alt="ChromaOracle logo" width="112" />
+
+# ChromaOracle
 
 [![Version](https://img.shields.io/badge/version-2.2.1-orange)](https://github.com/klhq/chroma-oracle)
 [![Docker Pulls](https://img.shields.io/docker/pulls/klhq/chroma-oracle)](https://hub.docker.com/repository/docker/klhq/chroma-oracle)
