@@ -6,11 +6,13 @@
 [![Docker Publish](https://github.com/klhq/chroma-oracle/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/klhq/chroma-oracle/actions/workflows/docker-publish.yml)
 [![ruff/mypy](https://img.shields.io/github/actions/workflow/status/klhq/chroma-oracle/tests.yml?label=ruff%2Fmypy%20checks)](https://github.com/klhq/chroma-oracle/actions/workflows/tests.yml)
 
-**🌐 Play the web version now at [chromaoracle.com](https://chromaoracle.com?utm_source=github&utm_medium=referral&utm_campaign==python_repo_readme)!**
+**🌐 Play the web version now at [chromaoracle.com](https://chromaoracle.com?utm_source=github&utm_medium=referral&utm_campaign=python_repo_readme)!**
 
-[![ChromaOracle Web Version](assets/hero.png)](https://chromaoracle.com?utm_source=github&utm_medium=referral&utm_campaign==python_repo_readme)
+[![ChromaOracle Web Version](assets/hero.png)](https://chromaoracle.com?utm_source=github&utm_medium=referral&utm_campaign=python_repo_readme)
 
 ChromaOracle is a powerful solver for color sorting puzzles (Ball Sort, Water Sort, etc.) available as both a high-performance CLI and a modern web application. It uses BFS/DFS alongside a mystery solver to infer hidden colors. Run the CLI via `uv run chroma-oracle` or try the interactive web version.
+
+This repository is the original Python CLI, and it is feature frozen: it gets bug fixes only. New work happens on [chromaoracle.com](https://chromaoracle.com?utm_source=github&utm_medium=referral&utm_campaign=python_repo_readme), which runs its own solver and supports 19 colours, an explore mode for revealing hidden colours as you play, and 10 languages.
 
 ## Quick start
 
