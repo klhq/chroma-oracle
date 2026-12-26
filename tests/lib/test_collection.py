@@ -252,3 +252,16 @@ class TestContainerCollection(TestCase):
         self.assertEqual(coll1_copy._hash, h1)
         self.assertEqual(coll1_copy, coll1)
         self.assertNotEqual(coll1, coll3)
+
+
+def test_boards_with_different_tube_counts_are_not_equal():
+    """Two boards can hold the same kinds of tube in different numbers."""
+    mixed = ["RED", "BLUE"]
+    first = ContainerCollection([[], [], ["RED"], ["BLUE"], mixed, mixed, mixed])
+    second = ContainerCollection(
+        [[], ["RED"], ["RED"], ["BLUE"], ["BLUE"], mixed, mixed]
+    )
+
+    assert first != second
+    assert len({first, second}) == 2
+    assert first != list(second.data)

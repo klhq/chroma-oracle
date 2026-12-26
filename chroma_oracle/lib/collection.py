@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from typing import cast
 
 from chroma_oracle.lib.container import TUBE_CAPACITY, Container
@@ -21,7 +22,7 @@ class ContainerCollection:
     ):
         """Construct a new collection from `data`."""
         self.data: tuple[Container, ...]
-        self.__unique_set: set[tuple[Item, ...]] | None = None
+        self.__tube_counts: Counter[tuple[Item, ...]] | None = None
         self.__possible_moves: list[Move] | None = None
         self._is_solved: bool | None = None
         self._hash: int | None = None
@@ -43,7 +44,7 @@ class ContainerCollection:
             # Since containers are now immutable, we can just share the tuple
             self.data = data.data
             self._is_solved = data._is_solved
-            self.__unique_set = data.__unique_set
+            self.__tube_counts = data.__tube_counts
             self._hash = data._hash
         else:
             raise TypeError(
@@ -148,17 +149,16 @@ class ContainerCollection:
         """Get the number of containers in the collection."""
         return len(self.data)
 
-    def _unique_set(self) -> set[tuple[Item, ...]]:
-        """Get the set representing the unique containers in the collection.
+    def _tube_counts(self) -> Counter[tuple[Item, ...]]:
+        """Count how many containers hold each kind of content.
 
-        This set is cached to improve performance of comparing collections
-        during the solving process and therefore is not guaranteed to be
-        representative of the collection if container is directly modified
-        rather than using the `after` method.
+        The counts matter: two collections can hold the same kinds of container
+        in different numbers. This is cached to improve performance of comparing
+        collections during the solving process.
         """
-        if self.__unique_set is None:
-            self.__unique_set = {container.data for container in self.data}
-        return self.__unique_set
+        if self.__tube_counts is None:
+            self.__tube_counts = Counter(container.data for container in self.data)
+        return self.__tube_counts
 
     def __eq__(self, other: object) -> bool:
         """Check if this collection is the same as `other`.
@@ -175,9 +175,9 @@ class ContainerCollection:
                 and self._hash != other._hash
             ):
                 return False
-            return self._unique_set() == other._unique_set()
+            return self._tube_counts() == other._tube_counts()
         if isinstance(other, list):
-            return self._unique_set() == {container.data for container in other}
+            return self._tube_counts() == Counter(container.data for container in other)
         return False
 
     def __ne__(self, other: object) -> bool:
@@ -187,7 +187,7 @@ class ContainerCollection:
     def __hash__(self) -> int:
         """Get the hash of this collection."""
         if self._hash is None:
-            self._hash = hash(frozenset(self._unique_set()))
+            self._hash = hash(frozenset(self._tube_counts().items()))
         return self._hash
 
     def __str__(self) -> str:
