@@ -1,16 +1,24 @@
-<img src="assets/logo.png" alt="ChromaOracle logo" width="112" />
+<p align="center">
+  <img src="assets/logo.webp" alt="" width="128">
+</p>
 
-# ChromaOracle
+<h1 align="center">ChromaOracle</h1>
 
-[![Version](https://img.shields.io/badge/version-2.2.1-orange)](https://github.com/klhq/chroma-oracle)
-[![Docker Pulls](https://img.shields.io/docker/pulls/klhq/chroma-oracle)](https://hub.docker.com/repository/docker/klhq/chroma-oracle)
-[![Tests](https://github.com/klhq/chroma-oracle/actions/workflows/tests.yml/badge.svg)](https://github.com/klhq/chroma-oracle/actions/workflows/tests.yml)
-[![Docker Publish](https://github.com/klhq/chroma-oracle/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/klhq/chroma-oracle/actions/workflows/docker-publish.yml)
-[![ruff/mypy](https://img.shields.io/github/actions/workflow/status/klhq/chroma-oracle/tests.yml?label=ruff%2Fmypy%20checks)](https://github.com/klhq/chroma-oracle/actions/workflows/tests.yml)
+<p align="center">
+  <a href="https://github.com/klhq/chroma-oracle"><img src="https://img.shields.io/badge/version-2.2.1-orange" alt="Version"></a>
+  <a href="https://hub.docker.com/repository/docker/klhq/chroma-oracle"><img src="https://img.shields.io/docker/pulls/klhq/chroma-oracle" alt="Docker Pulls"></a>
+  <a href="https://github.com/klhq/chroma-oracle/actions/workflows/tests.yml"><img src="https://github.com/klhq/chroma-oracle/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/klhq/chroma-oracle/actions/workflows/docker-publish.yml"><img src="https://github.com/klhq/chroma-oracle/actions/workflows/docker-publish.yml/badge.svg" alt="Docker Publish"></a>
+  <a href="https://github.com/klhq/chroma-oracle/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/klhq/chroma-oracle/tests.yml?label=ruff%2Fmypy%20checks" alt="ruff/mypy"></a>
+</p>
 
-**🌐 Play the web version now at [chromaoracle.com](https://chromaoracle.com?utm_source=github&utm_medium=referral&utm_campaign=python_repo_readme)!**
+<p align="center">
+  <b><a href="https://chromaoracle.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=python_repo_readme">Play the web version at chromaoracle.com</a></b>
+</p>
 
-[![ChromaOracle Web Version](assets/hero.png)](https://chromaoracle.com?utm_source=github&utm_medium=referral&utm_campaign=python_repo_readme)
+<p align="center">
+  <a href="https://chromaoracle.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=python_repo_readme"><img src="assets/hero.png" alt="ChromaOracle web solver partway through a 30 move solution" width="720"></a>
+</p>
 
 ChromaOracle is a powerful solver for color sorting puzzles (Ball Sort, Water Sort, etc.) available as both a high-performance CLI and a modern web application. It uses BFS/DFS alongside a mystery solver to infer hidden colors. Run the CLI via `uv run chroma-oracle` or try the interactive web version.
 
